@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h2>Student Details</h2>
+
+<div>
+    <p><strong>ID:</strong> <span th:text="${student.id}"></span></p>
+    <p><strong>Name:</strong> <span th:text="${student.name}"></span></p>
+    <p><strong>Surname:</strong> <span th:text="${student.surname}"></span></p>
+    <p><strong>Parent Name:</strong> <span th:text="${student.parentName}"></span></p>
+    <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+    <p><strong>Phone Number:</strong> <span th:text="${student.phoneNumber}"></span></p>
+    <p><strong>Parent Phone Number:</strong> <span th:text="${student.parentPhoneNumber}"></span></p>
+    <p><strong>Address:</strong> <span th:text="${student.address}"></span></p>
+    <p><strong>Date of Birth:</strong> <span th:text="${student.dateOfBirth}"></span></p>
+    <p><strong>Join Batch Date:</strong> <span th:text="${student.joinBatchDate}"></span></p>
+    <p><strong>Fees Paid at Admission:</strong> <span th:text="${student.feesPaidAtAdmission}"></span></p>
+    <p><strong>Batch:</strong> <span th:text="${student.batch != null ? student.batch.batchName : 'N/A'}"></span></p>
+    <p><strong>Description:</strong> <span th:text="${student.description}"></span></p>
+
+    <div th:if="${student.imgPath != null}">
+        <p><strong>Student Image:</strong></p>
+        <img th:src="@{${student.imgPath}}" alt="Student Image" width="150"/>
+    </div>
+
+    <div th:if="${student.aadharCardImgPath != null}">
+        <p><strong>Aadhar Image:</strong></p>
+        <img th:src="@{${student.aadharCardImgPath}}" alt="Aadhar Image" width="150"/>
+    </div>
+</div>
+
+<br>
+<a th:href="@{|/admin/batches/${student.batch != null ? student.batch.id : ''}/students|}">Back to Student List</a>
+</body>
+</html>

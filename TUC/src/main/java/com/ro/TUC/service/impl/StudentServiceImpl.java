@@ -1,0 +1,40 @@
+package com.ro.TUC.service.impl;
+
+import com.ro.TUC.Repositories.StudentRepository;
+import com.ro.TUC.model.Student;
+import com.ro.TUC.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import java.util.List;
+
+@Service
+public class StudentServiceImpl implements StudentService {
+
+    @Autowired
+    private StudentRepository studentRepository;
+
+    @Override
+    public List<Student> findAll() {
+        return studentRepository.findAll();
+    }
+
+    @Override
+    public List<Student> findByBatchId(Long batchId) {
+        return studentRepository.findByBatchId(batchId);
+    }
+
+    @Override
+    public Student save(Student s) {
+        return studentRepository.save(s);
+    }
+
+    @Override
+    public Student findById(Long id) {
+        return studentRepository.findById(id).orElse(null);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        studentRepository.deleteById(id);
+    }
+}

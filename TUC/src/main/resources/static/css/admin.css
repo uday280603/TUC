@@ -1,0 +1,17 @@
+/* admin.css */
+nav {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+nav a {
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #1d4ed8; /* Tailwind blue-600 equivalent */
+}
+
+#menu-btn {
+    font-size: 1.5rem;
+}

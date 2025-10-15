@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+<div class="max-w-4xl mx-auto bg-white shadow-lg rounded p-8">
+
+    <h2 class="text-3xl font-bold mb-6 text-center text-blue-700"
+        th:text="${student.name} + ' ' + ${student.surname}">Student Name</h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <p><strong>Parent Name:</strong> <span th:text="${student.parentName}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${student.phoneNumber}"></span></p>
+        <p><strong>Parent Phone:</strong> <span th:text="${student.parentPhoneNumber}"></span></p>
+        <p><strong>Address:</strong> <span th:text="${student.address}"></span></p>
+        <p><strong>Date Of Birth:</strong><span th:text="${student.dateOfBirth != null ? student.dateOfBirth.format(T(java.time.format.DateTimeFormatter).ofPattern('dd-MM-yyyy')) : ''}"></span></p>
+       <p><strong>Bacth Join Date:</strong> <span th:text="${student.joinBatchDate != null ? student.joinBatchDate.format(T(java.time.format.DateTimeFormatter).ofPattern('dd-MM-yyyy')) : ''}"></span></p>
+        <p><strong>Fees Paid at Admission:</strong>
+            <span th:text="${student.feesPaidAtAdmission}"></span></p>
+        <p><strong>Batch:</strong>
+            <span th:text="${student.batch != null ? student.batch.batchName : 'Not Assigned'}"></span></p>
+    </div>
+
+    <div class="mt-6">
+        <p><strong>Description:</strong></p>
+        <p class="text-gray-700" th:text="${student.description}"></p>
+    </div>
+
+    <!-- 🖼️ IMAGES SECTION -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+
+        <!-- Student Image -->
+        <div>
+            <p class="font-semibold mb-2">Student Image</p>
+            <div th:if="${student.imgPath != null}">
+                <a th:href="@{'/' + ${student.imgPath}}" target="_blank">
+                    <img th:src="@{'/' + ${student.imgPath}}"
+                         class="w-40 h-40 object-cover rounded shadow mx-auto border" alt="Student Photo"/>
+                </a>
+            </div>
+            <div th:if="${student.imgPath == null}">
+                <p class="text-gray-400">No image available</p>
+            </div>
+        </div>
+
+        <!-- Aadhar Card -->
+        <div>
+            <p class="font-semibold mb-2">Aadhar Card</p>
+            <div th:if="${student.aadharCardImgPath != null}">
+                <a th:href="@{'/' + ${student.aadharCardImgPath}}" target="_blank">
+                    <img th:src="@{'/' + ${student.aadharCardImgPath}}"
+                         class="w-40 h-40 object-cover rounded shadow mx-auto border" alt="Aadhar Card"/>
+                </a>
+            </div>
+            <div th:if="${student.aadharCardImgPath == null}">
+                <p class="text-gray-400">No image available</p>
+            </div>
+        </div>
+
+        <!-- Fees Paid Screenshot -->
+        <div>
+            <p class="font-semibold mb-2">Fees Screenshot</p>
+            <div th:if="${student.feesPaidScreenshot != null}">
+                <a th:href="@{'/' + ${student.feesPaidScreenshot}}" target="_blank">
+                    <img th:src="@{'/' + ${student.feesPaidScreenshot}}"
+                         class="w-40 h-40 object-cover rounded shadow mx-auto border" alt="Fees Screenshot"/>
+                </a>
+            </div>
+            <div th:if="${student.feesPaidScreenshot == null}">
+                <p class="text-gray-400">No image available</p>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Back Button -->
+    <div class="mt-8 text-center">
+        <a th:href="@{'/student/details/' + ${student.id} + '/export'}"
+           class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+            Details Export to Excel
+        </a>
+        <a th:href="@{/admin/batches}"
+           class="bg-gray-500 text-white px-5 py-2 rounded hover:bg-gray-600 transition">
+            Back to Batches
+        </a>
+    </div>
+</div>
+</body>
+</html>

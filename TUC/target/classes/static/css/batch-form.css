@@ -1,0 +1,122 @@
+/* ===== Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===== Body ===== */
+body {
+    background-color: #f3f4f6;
+    padding: 2rem;
+    color: #111827;
+}
+
+/* ===== Heading ===== */
+h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: #1e3a8a;
+}
+
+/* ===== Create Batch Button ===== */
+a.create-batch {
+    display: inline-block;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    background-color: #10b981; /* green */
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+a.create-batch:hover {
+    background-color: #059669;
+}
+
+/* ===== Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+thead {
+    background-color: #3b82f6;
+    color: white;
+}
+
+thead th {
+    text-align: left;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+tbody tr {
+    border-bottom: 1px solid #e5e7eb;
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #f9fafb;
+}
+
+tbody td {
+    padding: 12px 15px;
+    color: #374151;
+}
+
+/* ===== Action Links ===== */
+td a {
+    color: #3b82f6;
+    text-decoration: none;
+    margin-right: 0.5rem;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+td a:hover {
+    color: #1e40af;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        display: none;
+    }
+
+    tbody tr {
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e5e7eb;
+        padding: 0.5rem;
+    }
+
+    tbody td {
+        padding: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    tbody td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    td a {
+        display: inline-block;
+        margin: 0 0.25rem;
+    }
+}

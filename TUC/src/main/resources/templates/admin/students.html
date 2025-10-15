@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+<div class="max-w-7xl mx-auto bg-white shadow rounded p-6">
+    <h2 class="text-2xl font-bold mb-4" th:text="${batch.batchName}">Batch Name</h2>
+
+    <div class="mb-4 flex gap-2">
+        <a th:href="@{|/admin/batches/${batch.id}/students/new|}"
+           class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">Add Student</a>
+        <a th:href="@{/admin/batches}"
+           class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500 transition">Back to Dashboard</a>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-300">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="border px-2 py-1">ID</th>
+                <th class="border px-2 py-1">Name</th>
+                <th class="border px-2 py-1">Student Photo</th>
+                <th class="border px-2 py-1">Aadhar Card</th>
+                <th class="border px-2 py-1">Fees Screenshot</th>
+                <th class="border px-2 py-1">Parent Name</th>
+                <th class="border px-2 py-1">Surname</th>
+                <th class="border px-2 py-1">Email</th>
+                <th class="border px-2 py-1">Student Phone</th>
+                <th class="border px-2 py-1">Parent Phone</th>
+                <th class="border px-2 py-1">DOB</th>
+                <th class="border px-2 py-1">Join Date</th>
+                <th class="border px-2 py-1">Fees Paid</th>
+                <th class="border px-2 py-1">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s : ${students}" class="hover:bg-gray-100">
+                <td class="border px-2 py-1" th:text="${s.id}"></td>
+                <td class="border px-2 py-1" th:text="${s.name}"></td>
+
+                <!-- Student Photo -->
+                <td class="border px-2 py-1 text-center">
+                    <img th:if="${s.imgPath != null}" th:src="@{'/' + ${s.imgPath}}" alt="Student Photo"
+                         class="rounded w-16 h-16 object-cover mx-auto"/>
+                </td>
+
+                <!-- Aadhar Card -->
+                <td class="border px-2 py-1 text-center">
+                    <img th:if="${s.aadharCardImgPath != null}" th:src="@{'/' + ${s.aadharCardImgPath}}" alt="Aadhar Card"
+                         class="rounded w-16 h-16 object-cover mx-auto"/>
+                </td>
+
+                <!-- Fees Screenshot -->
+                <td class="border px-2 py-1 text-center">
+                    <img th:if="${s.feesPaidScreenshot != null}" th:src="@{'/' + ${s.feesPaidScreenshot}}" alt="Fees Screenshot"
+                         class="rounded w-16 h-16 object-cover mx-auto"/>
+                </td>
+
+                <td class="border px-2 py-1" th:text="${s.parentName}"></td>
+                <td class="border px-2 py-1" th:text="${s.surname}"></td>
+                <td class="border px-2 py-1" th:text="${s.email}"></td>
+                <td class="border px-2 py-1" th:text="${s.phoneNumber}"></td>
+                <td class="border px-2 py-1" th:text="${s.parentPhoneNumber}"></td>
+                <td class="border px-2 py-1"
+                    th:text="${s.dateOfBirth != null ? s.dateOfBirth.format(T(java.time.format.DateTimeFormatter).ofPattern('dd-MM-yyyy')) : ''}">
+                </td>
+                <td class="border px-2 py-1"
+                    th:text="${s.joinBatchDate != null ? s.joinBatchDate.format(T(java.time.format.DateTimeFormatter).ofPattern('dd-MM-yyyy')) : ''}">
+                </td>
+                <td class="border px-2 py-1" th:text="${s.feesPaidAtAdmission}"></td>
+
+                <td class="border px-2 py-1 text-center">
+                    <a th:href="@{|/admin/students/edit/${s.id}|}" class="text-blue-600 hover:underline">Edit</a> |
+                    <a th:href="@{|/admin/students/delete/${s.id}|}" class="text-red-600 hover:underline">Delete</a> |
+                    <a th:href="@{|/student/details/${s.id}|}" class="text-green-600 hover:underline">View</a>
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+<div class="max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-6">
+
+    <h2 class="text-2xl font-bold mb-6 text-center text-gray-700"
+        th:text="${student.name} + ' ' + ${student.surname}">Student Name</h2>
+
+    <div class="space-y-2 text-gray-700">
+        <p><strong>Parent Name:</strong> <span th:text="${student.parentName}"></span></p>
+        <p><strong>Email:</strong> <span th:text="${student.email}"></span></p>
+        <p><strong>Phone:</strong> <span th:text="${student.phoneNumber}"></span></p>
+        <p><strong>Parent Phone:</strong> <span th:text="${student.parentPhoneNumber}"></span></p>
+        <p><strong>Address:</strong> <span th:text="${student.address}"></span></p>
+        <p><strong>Date of Birth:</strong> <span th:text="${#dates.format(student.dateOfBirth,'dd-MM-yyyy')}"></span></p>
+        <p><strong>Join Batch Date:</strong> <span th:text="${#dates.format(student.joinBatchDate,'dd-MM-yyyy')}"></span></p>
+        <p><strong>Fees Paid at Admission:</strong> ₹<span th:text="${student.feesPaidAtAdmission}"></span></p>
+        <p><strong>Batch:</strong> <span th:text="${student.batch != null ? student.batch.batchName : 'Not Assigned'}"></span></p>
+        <p><strong>Description:</strong></p>
+        <p class="italic text-gray-600" th:text="${student.description}"></p>
+    </div>
+
+    <!-- IMAGES SECTION -->
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <!-- Student Image -->
+        <div class="text-center">
+            <p class="font-semibold mb-2">Student Image</p>
+            <img th:if="${student.imgPath != null}"
+                 th:src="@{'/' + ${student.imgPath}}"
+                 class="w-40 h-40 object-cover rounded-lg shadow mx-auto border"
+                 onerror="this.onerror=null; this.src='/images/placeholder.png';"
+                 alt="Student Image">
+            <p th:if="${student.imgPath == null}" class="text-sm text-gray-500">No Image Uploaded</p>
+        </div>
+
+        <!-- Aadhar Image -->
+        <div class="text-center">
+            <p class="font-semibold mb-2">Aadhar Image</p>
+            <img th:if="${student.aadharCardImgPath != null}"
+                 th:src="@{'/' + ${student.aadharCardImgPath}}"
+                 class="w-40 h-40 object-cover rounded-lg shadow mx-auto border"
+                 onerror="this.onerror=null; this.src='/images/placeholder.png';"
+                 alt="Aadhar Image">
+            <p th:if="${student.aadharCardImgPath == null}" class="text-sm text-gray-500">No Image Uploaded</p>
+        </div>
+
+        <!-- Fees Screenshot -->
+        <div class="text-center">
+            <p class="font-semibold mb-2">Fees Screenshot</p>
+            <img th:if="${student.feesPaidScreenshot != null}"
+                 th:src="@{'/' + ${student.feesPaidScreenshot}}"
+                 class="w-40 h-40 object-cover rounded-lg shadow mx-auto border"
+                 onerror="this.onerror=null; this.src='/images/placeholder.png';"
+                 alt="Fees Screenshot">
+            <p th:if="${student.feesPaidScreenshot == null}" class="text-sm text-gray-500">No Screenshot Uploaded</p>
+        </div>
+    </div>
+
+    <div class="mt-8 text-center">
+        <a th:href="@{/admin/batches}"
+           class="bg-gray-600 text-white px-5 py-2 rounded hover:bg-gray-700 transition">
+            ← Back to Batches
+        </a>
+    </div>
+</div>
+</body>
+</html>

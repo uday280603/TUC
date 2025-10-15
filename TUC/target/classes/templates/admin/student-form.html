@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 p-8">
+<div class="max-w-3xl mx-auto bg-white shadow rounded p-6">
+    <h2 class="text-2xl font-bold mb-6 text-gray-800"
+        th:text="${student.id == null} ? 'Add New Student' : 'Edit Student'"></h2>
+
+    <form th:action="@{/admin/students/save}" th:object="${student}" method="post" enctype="multipart/form-data" class="space-y-4">
+        <input type="hidden" th:field="*{id}"/>
+
+        <!-- Name -->
+        <div>
+            <label class="block text-gray-700 mb-1">Name</label>
+            <input type="text" th:field="*{name}" class="border border-gray-300 rounded px-3 py-2 w-full" required/>
+        </div>
+
+        <!-- Parent Name -->
+        <div>
+            <label class="block text-gray-700 mb-1">Parent Name</label>
+            <input type="text" th:field="*{parentName}" class="border border-gray-300 rounded px-3 py-2 w-full" required/>
+        </div>
+
+        <!-- Surname -->
+        <div>
+            <label class="block text-gray-700 mb-1">Surname</label>
+            <input type="text" th:field="*{surname}" class="border border-gray-300 rounded px-3 py-2 w-full" required/>
+        </div>
+
+        <!-- Email -->
+        <div>
+            <label class="block text-gray-700 mb-1">Email</label>
+            <input type="email" th:field="*{email}" class="border border-gray-300 rounded px-3 py-2 w-full" required/>
+        </div>
+
+        <!-- Phone -->
+        <div>
+            <label class="block text-gray-700 mb-1">Phone Number</label>
+            <input type="text" th:field="*{phoneNumber}" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+        </div>
+
+        <!-- Parent Phone -->
+        <div>
+            <label class="block text-gray-700 mb-1">Parent Phone Number</label>
+            <input type="text" th:field="*{parentPhoneNumber}" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+        </div>
+
+        <!-- Address -->
+        <div>
+            <label class="block text-gray-700 mb-1">Address</label>
+            <textarea th:field="*{address}" rows="3" class="border border-gray-300 rounded px-3 py-2 w-full"></textarea>
+        </div>
+
+        <!-- DOB & Join Date -->
+        <div class="flex gap-4">
+            <div class="flex-1">
+                <label class="block text-gray-700 mb-1">Date of Birth</label>
+                <input type="date" th:field="*{dateOfBirth}" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+            </div>
+            <div class="flex-1">
+                <label class="block text-gray-700 mb-1">Join Batch Date</label>
+                <input type="date" th:field="*{joinBatchDate}" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+            </div>
+        </div>
+
+        <!-- Fees -->
+        <div>
+            <label class="block text-gray-700 mb-1">Fees Paid at Admission</label>
+            <input type="number" step="0.01" th:field="*{feesPaidAtAdmission}" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+        </div>
+
+        <!-- Batch -->
+        <div>
+            <label class="block text-gray-700 mb-1">Batch</label>
+            <select th:field="*{batch.id}" class="border border-gray-300 rounded px-3 py-2 w-full">
+                <option th:each="b : ${batches}" th:value="${b.id}" th:text="${b.batchName}"></option>
+            </select>
+        </div>
+
+        <!-- Student Image -->
+        <div>
+            <label class="block text-gray-700 mb-1">Student Image</label>
+            <input type="file" name="imageFile" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+            <div th:if="${student.imgPath != null}" class="mt-2">
+                <img th:src="@{/${student.imgPath}}" width="100" class="rounded shadow"/>
+            </div>
+        </div>
+
+        <!-- Aadhar Card Image -->
+        <div>
+            <label class="block text-gray-700 mb-1">Aadhar Card Image</label>
+            <input type="file" name="aadharFile" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+            <div th:if="${student.aadharCardImgPath != null}" class="mt-2">
+                <img th:src="@{/${student.aadharCardImgPath}}" width="100" class="rounded shadow"/>
+            </div>
+        </div>
+
+        <!-- Fees Paid Screenshot -->
+        <div>
+            <label class="block text-gray-700 mb-1">Fees Paid Screenshot</label>
+            <input type="file" name="feesScreenshotFile" class="border border-gray-300 rounded px-3 py-2 w-full"/>
+            <div th:if="${student.feesPaidScreenshot != null}" class="mt-2">
+                <img th:src="@{/${student.feesPaidScreenshot}}" width="100" class="rounded shadow"/>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div>
+            <label class="block text-gray-700 mb-1">Description</label>
+            <textarea th:field="*{description}" rows="3" class="border border-gray-300 rounded px-3 py-2 w-full"></textarea>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex justify-between mt-6">
+            <a th:href="@{|/admin/batches/${student.batch != null ? student.batch.id : 0}/students|}"
+               class="bg-gray-400 text-white px-4 py-2 rounded hover:bg-gray-500 transition">Back</a>
+            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">
+                Save Student
+            </button>
+        </div>
+    </form>
+</div>
+</body>
+</html>
